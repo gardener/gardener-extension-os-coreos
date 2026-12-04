@@ -6,6 +6,9 @@ on:
       - 'release-v*'
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     if: ${{ github.repository == 'gardener/gardener-extension-os-coreos' }}
