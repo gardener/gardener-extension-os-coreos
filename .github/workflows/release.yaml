@@ -10,6 +10,8 @@ on:
           - bump-minor
           - bump-patch
 
+permissions:
+  contents: read
 
 jobs:
   build:
