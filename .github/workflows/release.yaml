@@ -14,7 +14,15 @@ permissions:
   contents: read
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - run: echo "approved"
+    permissions: {}
+
   build:
+    needs: gate
     uses: ./.github/workflows/build.yaml
     secrets: inherit
     permissions:
@@ -27,6 +35,7 @@ jobs:
   release-to-github-and-bump:
     uses: gardener/cc-utils/.github/workflows/release.yaml@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
     needs:
+      - gate
       - build
     permissions:
       contents: write
