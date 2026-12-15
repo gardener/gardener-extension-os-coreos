@@ -9,7 +9,7 @@ require (
 	github.com/gardener/gardener/hack/tools v1.156.0
 	github.com/gardener/gardener/pkg/apis v1.156.0
 	github.com/go-logr/logr v1.4.4
-	github.com/onsi/ginkgo/v2 v2.36.0
+	github.com/onsi/ginkgo/v2 v2.37.0
 	github.com/onsi/gomega v1.45.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
