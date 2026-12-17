@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   prepare:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@e01baed8d4b7da23d1bdbfeaf8c42dae4e421ea6 # 1.2893.0
+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
     with:
       mode: ${{ inputs.mode }}
     permissions:
@@ -31,7 +31,7 @@ jobs:
       packages: write
       id-token: write
     secrets: inherit
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@e01baed8d4b7da23d1bdbfeaf8c42dae4e421ea6 # 1.2893.0
+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
     with:
       name: gardener-extension-os-coreos
       version: ${{ needs.prepare.outputs.version }}
@@ -58,7 +58,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@e01baed8d4b7da23d1bdbfeaf8c42dae4e421ea6 # 1.2893.0
+    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
     with:
       name: os-coreos
       dir: charts/gardener-extension-os-coreos
@@ -83,7 +83,7 @@ jobs:
           set -euo pipefail
           mkdir blobs.d
           .ci/verify |& tee blobs.d/gosec-scan-log.txt
-      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@e01baed8d4b7da23d1bdbfeaf8c42dae4e421ea6 # 1.2893.0
+      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
         with:
           ocm-resources: |
             name: sast-linting-evidence
